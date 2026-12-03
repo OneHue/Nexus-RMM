@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.EnumSet;
+import java.util.NoSuchElementException;
 import java.util.UUID;
 
 @RestController
@@ -50,7 +51,7 @@ public class AgentAdminController {
         try {
             var invitation = enrollment.createInvitation(
                     workspaceId,
-                    request == null ? null : request.deviceName(),
+                    request.deviceName(),
                     authentication
             );
 
@@ -80,8 +81,12 @@ public class AgentAdminController {
                 )
         );
 
-        credentials.revoke(workspaceId, deviceId);
 
+        try {
+            credentials.revoke(workspaceId, deviceId);
+        } catch (NoSuchElementException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Device not found");
+        }
         return ResponseEntity.noContent().build();
     }
 

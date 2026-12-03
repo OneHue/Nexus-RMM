@@ -65,7 +65,7 @@ public class DeviceController {
                 authentication,
                 workspaceId,
                 deviceId,
-                request == null ? null : request.name()
+                request.name()
         );
 
         return toResponse(device);

@@ -38,8 +38,6 @@ public class AgentProtocolController {
 
     @PostMapping("/enroll")
     public ResponseEntity<AgentEnrollmentService.EnrollmentResult> enroll(@RequestBody EnrollmentRequest request) {
-        if (request == null) {throw new ResponseStatusException(HttpStatus.BAD_REQUEST);}
-
         try {
             var result = enrollment.enroll(
                     request.code(),
